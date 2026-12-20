@@ -462,3 +462,6 @@
   window.CeuPintado = { pintar, pintarBorda, trocar, carimbo, paletas: Object.keys(PALETAS) };
   iniciar();
 })();
+
+// torna o arquivo um módulo para o TypeScript aceitar o import()
+export {};
