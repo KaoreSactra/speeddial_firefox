@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "presets": "node scripts/gen-presets.mjs",
-    "dev": "node scripts/gen-presets.mjs && next dev --turbopack",
-    "build": "node scripts/gen-presets.mjs && next build",
+    "dev": "node scripts/gen-presets.mjs && next dev --webpack",
+    "build": "node scripts/gen-presets.mjs && next build --webpack",
     "start": "next start",
     "lint": "eslint ."
   },
