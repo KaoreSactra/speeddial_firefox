@@ -80,26 +80,130 @@
   animation-delay: -2.1s;
 }
 
+/* cards surgem da névoa e ficam flutuando */
 [data-theme='luar'] .sd-card {
-  animation: ln-rise 600ms ease-out backwards;
+  --d: calc(var(--i, 0) * 80ms);
+  animation:
+    ln-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) backwards,
+    ln-float 6s ease-in-out calc(var(--d) + 900ms) infinite;
+}
+/* hover: o fecho dourado gira e um reflexo de lua atravessa o card */
+[data-theme='luar'] .sd-card:hover::after {
+  animation: ln-seal 900ms ease-in-out;
+}
+[data-theme='luar'] .sd-card a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.75) 48%, rgb(183 154 217 / 0.45) 54%, transparent 64%) 150% 0 / 300% 100% no-repeat;
+}
+[data-theme='luar'] .sd-card:hover a::after {
+  animation: ln-sheen 900ms ease-out;
+}
+/* estrela cadente e pétalas de luz subindo */
+html[data-theme='luar']::before {
+  content: '';
+  position: fixed;
+  top: 8vh;
+  left: 62vw;
+  width: 140px;
+  height: 2px;
+  z-index: -45;
+  pointer-events: none;
+  opacity: 0;
+  rotate: -24deg;
+  background: linear-gradient(90deg, #fff, transparent);
+  animation: ln-shoot 9s ease-in 2s infinite;
+}
+html[data-theme='luar']::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  bottom: -10px;
+  width: 7px;
+  height: 7px;
+  z-index: -45;
+  pointer-events: none;
+  border-radius: 50%;
+  background: #b79ad9;
+  box-shadow:
+    8vw 3vh #c7a252, 19vw -9vh #b79ad9, 31vw 6vh #d9cfe8, 47vw -4vh #c7a252,
+    63vw 8vh #b79ad9, 74vw -12vh #d9cfe8, 88vw 2vh #c7a252, 96vw -7vh #b79ad9;
+  animation: ln-motes 14s linear infinite;
 }
 
 @keyframes ln-twinkle {
   50% {
     opacity: 0.3;
     scale: 0.65;
+    rotate: 90deg;
   }
 }
 @keyframes ln-rise {
   from {
     opacity: 0;
-    translate: 0 14px;
+    translate: 0 34px;
+    scale: 0.9;
+    filter: blur(12px) brightness(1.8);
+  }
+}
+@keyframes ln-float {
+  50% {
+    translate: 0 -6px;
+  }
+}
+@keyframes ln-seal {
+  to {
+    rotate: 405deg;
+  }
+}
+@keyframes ln-sheen {
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes ln-shoot {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  12%,
+  100% {
+    opacity: 0;
+    translate: -34vw 15vw;
+  }
+}
+@keyframes ln-motes {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  15%,
+  70% {
+    opacity: 0.8;
+  }
+  50% {
+    translate: 3vw -45vh;
+  }
+  100% {
+    opacity: 0;
+    translate: -1vw -90vh;
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  [data-theme='luar'] *,
+  [data-theme='luar'] *::before,
+  [data-theme='luar'] *::after,
   [data-theme='luar'] body::before,
-  [data-theme='luar'] body::after,
-  [data-theme='luar'] .sd-card {
-    animation: none;
+  [data-theme='luar'] body::after {
+    animation: none !important;
+  }
+  html[data-theme='luar']::before,
+  html[data-theme='luar']::after {
+    display: none;
   }
 }
