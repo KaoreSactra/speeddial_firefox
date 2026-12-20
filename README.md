@@ -4,7 +4,7 @@
 
 ### A aba inicial do Firefox que você sempre quis ter.
 
-Atalhos visuais, busca inteligente e **32 temas** — do Cyberpunk 2077 às ruínas Zonai de Hyrule.
+Atalhos visuais, busca inteligente e **34 temas** — do Cyberpunk 2077 às ruínas Zonai de Hyrule.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
@@ -22,7 +22,7 @@ Atalhos visuais, busca inteligente e **32 temas** — do Cyberpunk 2077 às ruí
 |---|---|
 | 🎴 **Cards de atalho** | Grid de links com capa em cor/degradê, imagem do seu computador ou arte pronta (pastas *Gatos* e *Anime*). Adicione, edite, reordene e remova direto na tela. |
 | 🔎 **Barra de pesquisa esperta** | Sugestões em tempo real, histórico, 5 mecanismos de busca e **atalhos por prefixo** (`yt lofi`, `gh next.js`, `ml teclado`…). |
-| 🎨 **32 temas** | Cada um com paleta, formas, fontes e efeitos próprios. Alternância instantânea, sem "piscar" no carregamento. |
+| 🎨 **34 temas** | Cada um com paleta, formas, fontes e efeitos próprios. Alternância instantânea, sem "piscar" no carregamento. |
 | 🌌 **Fundos animados** | Estrelas, chuva Matrix, neve, sakura, folhas, bolhas, brasas e luzes Zonai — tudo em canvas leve. |
 | 💾 **100% local** | Seus cards, histórico e configurações ficam no `localStorage`. Sem conta, sem servidor, sem rastreio. |
 | ♿ **Respeita o sistema** | Tema *Automático* segue claro/escuro do SO e `prefers-reduced-motion` desliga as animações pesadas. |
@@ -83,6 +83,20 @@ Papel, corte diagonal preto e verde-limão, busca em plástico moldado e cards c
 
 #### 🖌️ Cósmico em Tinta
 Preto com grão, sol em linhas de fluxo girando na borda e pincelada laranja sobre a busca.
+
+</td>
+<td>
+
+#### 🔴 Pokédex
+Fundo de Poké Bola, lente azul e luzes no canto, busca como caixa de diálogo dos jogos e cards em formato de bola que caem e balançam como numa captura.
+
+</td>
+</tr>
+<tr>
+<td>
+
+#### 🧰 Poke Chest
+O visual do app [Poke Chest](https://github.com/KaoreSactra/Poke-Chest): noite, cards guardados na "Box 1", cores dos tipos e brilho de *shiny*. Combina com o modo de card Pokémon.
 
 </td>
 <td></td>

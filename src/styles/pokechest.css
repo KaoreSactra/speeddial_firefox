@@ -1,0 +1,140 @@
+/*
+ * Poke Chest: o "Baú vivo" do app (noite, chapas arredondadas, dourado e as cores dos tipos).
+ * Os cards ficam guardados numa caixa, como no Pokémon HOME.
+ */
+[data-theme='pokechest'] {
+  color-scheme: dark;
+  --bg: #0c0d14;
+  --page-bg:
+    radial-gradient(900px 500px at 85% -10%, rgb(108 124 240 / 0.24), transparent 70%),
+    radial-gradient(700px 500px at 0% 110%, rgb(37 194 214 / 0.18), transparent 70%),
+    #0c0d14;
+  --surface: #151723;
+  --field: #1d2031;
+  --modal: #151723;
+  --fg: #f2f1ea;
+  --muted: #a2a6bd;
+  --accent: #f4c562;
+  --on-accent: #2b1d05;
+  --theme-font: var(--font-outfit), 'Outfit', 'Segoe UI', sans-serif;
+
+  /* cor do tipo de cada espaço da caixa */
+  --type: #6c7cf0;
+
+  --card-bg: linear-gradient(180deg, color-mix(in oklab, var(--type) 34%, #151723), #151723);
+  --card-radius: 24px;
+  --card-border: 1px solid rgb(255 255 255 / 0.09);
+  --card-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+  --card-shadow-hover: 0 18px 40px color-mix(in oklab, var(--type) 55%, transparent);
+  --card-hover: translateY(-6px) scale(1.04);
+  --card-active: scale(0.97);
+  --spot: color-mix(in oklab, var(--type) 40%, transparent);
+
+  --search-radius: 99px;
+  --search-border: rgb(255 255 255 / 0.09);
+  --search-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+  --search-shadow-hover: 0 10px 26px rgb(108 124 240 / 0.3);
+  --search-shadow-focus: 0 0 0 2px #f4c562, 0 10px 30px rgb(244 197 98 / 0.25);
+  --menu-radius: 22px;
+  --menu-shadow: 0 18px 40px rgb(0 0 0 / 0.65);
+
+  --modal-border: 1px solid rgb(255 255 255 / 0.09);
+  --modal-radius: 30px;
+  --modal-shadow: 0 18px 60px rgb(0 0 0 / 0.65);
+}
+
+[data-theme='pokechest'] .sd-modal h2,
+[data-theme='pokechest'] .sd-modal h3 {
+  font-family: var(--font-unbounded), 'Unbounded', 'Segoe UI', sans-serif;
+}
+
+/* a caixa */
+[data-theme='pokechest'] .sd-glow {
+  position: relative;
+  margin-bottom: 4rem;
+  padding: 38px 24px 24px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.06) 0 1.5px, transparent 2px) 0 0 / 20px 20px,
+    rgb(21 23 35 / 0.75);
+}
+[data-theme='pokechest'] .sd-glow::before {
+  content: '◂  Box 1  ▸';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 6px 22px;
+  white-space: pre;
+  border-radius: 99px;
+  font: 700 12px/1.5 var(--font-unbounded), 'Unbounded', sans-serif;
+  letter-spacing: 0.08em;
+  color: #2b1d05;
+  background: #f4c562;
+  box-shadow: 0 6px 16px rgb(244 197 98 / 0.35);
+}
+
+[data-theme='pokechest'] .sd-card {
+  padding: 5px;
+  transition:
+    transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 300ms ease;
+  animation: pc-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 45ms) backwards;
+}
+[data-theme='pokechest'] .sd-card a > * {
+  border-radius: 19px;
+}
+[data-theme='pokechest'] .sd-card:nth-child(6n + 2) {
+  --type: #ef7f22;
+}
+[data-theme='pokechest'] .sd-card:nth-child(6n + 3) {
+  --type: #4cae4f;
+}
+[data-theme='pokechest'] .sd-card:nth-child(6n + 4) {
+  --type: #e0336f;
+}
+[data-theme='pokechest'] .sd-card:nth-child(6n + 5) {
+  --type: #25c2d6;
+}
+[data-theme='pokechest'] .sd-card:nth-child(6n) {
+  --type: #a54cc2;
+}
+
+/* brilhos de shiny no card apontado */
+[data-theme='pokechest'] .sd-card a::after {
+  content: '✦';
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  pointer-events: none;
+  font-size: 18px;
+  color: #f4c562;
+  text-shadow:
+    -22px 14px 0 #fff,
+    -6px 30px 0 #f4c562;
+  opacity: 0;
+}
+[data-theme='pokechest'] .sd-card:hover a::after {
+  animation: pc-shine 900ms ease-in-out infinite;
+}
+
+@keyframes pc-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 18px;
+  }
+}
+@keyframes pc-shine {
+  50% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='pokechest'] .sd-card,
+  [data-theme='pokechest'] .sd-card:hover a::after {
+    animation: none;
+  }
+}

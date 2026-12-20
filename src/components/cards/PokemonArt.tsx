@@ -2,16 +2,49 @@
 import type { CardArt } from '@/lib/cards'
 import { createParticles } from '@/lib/poke-particles'
 import { spriteUrl, TYPE_COLORS } from '@/lib/pokemon'
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 
 // Um pixel da partícula = 2 da tela, como no Poke Chest.
 const PIXEL = 2
+
+/** Encolhe o texto até caber; nomes longos com espaço quebram em duas linhas em vez de ficar miúdos. */
+function fitText(element: HTMLElement) {
+  const overflows = () =>
+    element.scrollWidth > element.clientWidth ||
+    element.scrollHeight > 2.5 * parseFloat(getComputedStyle(element).fontSize)
+  let size = 14
+  const apply = () => (element.style.fontSize = `${size}cqw`)
+  const shrink = (min: number) => {
+    apply()
+    while (size > min && overflows()) {
+      size -= 0.5
+      apply()
+    }
+  }
+  element.style.whiteSpace = 'nowrap'
+  const wraps = element.textContent?.trim().includes(' ')
+  shrink(wraps ? 10 : 6)
+  if (wraps && overflows()) {
+    element.style.whiteSpace = 'normal'
+    size = 11
+    shrink(6)
+  }
+}
 
 /** Cenário animado: céu nas cores do tipo, partículas, o Pokémon respirando e o texto em destaque. */
 export default function PokemonArt({ art, name }: { art: Extract<CardArt, { type: 'pokemon' }>; name: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [first = 0, second] = art.types
   const text = art.text || name
+  const label = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    const element = label.current
+    if (!element) return
+    fitText(element)
+    // a largura muda quando a fonte termina de carregar
+    document.fonts.ready.then(() => fitText(element))
+  }, [text])
 
   useEffect(() => {
     const element = canvas.current
@@ -37,7 +70,7 @@ export default function PokemonArt({ art, name }: { art: Extract<CardArt, { type
 
   return (
     <div className="pk pointer-events-none h-full w-full rounded-[inherit] select-none" style={colors}>
-      <span className="pk-mark" aria-hidden>
+      <span className="pk-mark" style={{ fontSize: `${Math.min(17, 145 / art.species.length)}cqw` }} aria-hidden>
         {art.species}
       </span>
       <i className="pk-hill pk-a" />
@@ -46,8 +79,7 @@ export default function PokemonArt({ art, name }: { art: Extract<CardArt, { type
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="pk-sprite" src={spriteUrl(art.id)} alt="" draggable={false} referrerPolicy="no-referrer" />
       <canvas ref={canvas} aria-hidden />
-      {/* textos longos encolhem para caber */}
-      <strong className="pk-text" style={{ fontSize: `${Math.min(14, 130 / Math.max(text.length, 1))}cqw` }}>
+      <strong ref={label} className="pk-text">
         {text}
       </strong>
     </div>

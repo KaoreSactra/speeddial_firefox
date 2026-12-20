@@ -36,6 +36,8 @@ export const THEMES: ThemeMeta[] = [
   t('ceu', 'Céu Pintado', 'kaore', 'ceu', 'linear-gradient(180deg,#8f96cf,#acaddc 45%,#ffdccd)', '#fff1de', '#dd5c78'),
   t('retro', 'Retrô Tátil', 'kaore', 'none', 'linear-gradient(112deg,#e9e6df 0 68%,#d9f90b 68% 74%,#171716 74%)', '#cbc7bc', '#d9f90b'),
   t('cosmico', 'Cósmico em Tinta', 'kaore', 'none', 'radial-gradient(circle at 105% 50%,#ffb547,#ff6a2b 25%,#561a26 40%,#08080b 55%)', '#111116', '#ff6a2b'),
+  t('pokedex', 'Pokédex', 'kaore', 'none', 'linear-gradient(180deg,#d5202a 0 62%,#23232e 62% 70%,#eef0f4 70%)', '#fdfdf8', '#2a75bb'),
+  t('pokechest', 'Poke Chest', 'kaore', 'none', 'radial-gradient(circle at 85% 0,#3a4280,#0c0d14 65%)', '#151723', '#f4c562'),
   // Padrão
   t('default-dark', 'Padrão escuro', 'padrao', 'none', 'linear-gradient(100deg,#3a3060,#1c1b22 50%,#4a2c2c)', '#2b2a33', '#7c6ae6'),
   t('default-light', 'Padrão claro', 'padrao', 'none', 'linear-gradient(100deg,#e4dcff,#f9f9fb 50%,#ffe3d6)', '#ffffff', '#5b4fd1'),

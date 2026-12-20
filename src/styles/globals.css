@@ -6,6 +6,8 @@
 @import './ceu.css';
 @import './retro.css';
 @import './cosmico.css';
+@import './pokedex.css';
+@import './pokechest.css';
 
 /* Os componentes usam só estes tokens; cada tema abaixo define os valores. */
 @theme inline {
@@ -534,7 +536,6 @@ body {
   text-align: center;
   white-space: nowrap;
   text-transform: capitalize;
-  font-size: 17cqw;
   font-weight: 800;
   color: #ffffff17;
 }
@@ -591,7 +592,8 @@ body {
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  line-height: 1.2;
+  padding: 0 3px; /* folga para o contorno não ser cortado */
+  line-height: 1.1;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.03em;
