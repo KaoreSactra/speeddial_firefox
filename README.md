@@ -4,7 +4,7 @@
 
 ### A aba inicial do Firefox que você sempre quis ter.
 
-Atalhos visuais, busca inteligente e **28 temas** — do Cyberpunk 2077 às ruínas Zonai de Hyrule.
+Atalhos visuais, busca inteligente e **32 temas** — do Cyberpunk 2077 às ruínas Zonai de Hyrule.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
@@ -22,7 +22,7 @@ Atalhos visuais, busca inteligente e **28 temas** — do Cyberpunk 2077 às ruí
 |---|---|
 | 🎴 **Cards de atalho** | Grid de links com capa em cor/degradê, imagem do seu computador ou arte pronta (pastas *Gatos* e *Anime*). Adicione, edite, reordene e remova direto na tela. |
 | 🔎 **Barra de pesquisa esperta** | Sugestões em tempo real, histórico, 5 mecanismos de busca e **atalhos por prefixo** (`yt lofi`, `gh next.js`, `ml teclado`…). |
-| 🎨 **28 temas** | Cada um com paleta, formas, fontes e efeitos próprios. Alternância instantânea, sem "piscar" no carregamento. |
+| 🎨 **32 temas** | Cada um com paleta, formas, fontes e efeitos próprios. Alternância instantânea, sem "piscar" no carregamento. |
 | 🌌 **Fundos animados** | Estrelas, chuva Matrix, neve, sakura, folhas, bolhas, brasas e luzes Zonai — tudo em canvas leve. |
 | 💾 **100% local** | Seus cards, histórico e configurações ficam no `localStorage`. Sem conta, sem servidor, sem rastreio. |
 | ♿ **Respeita o sistema** | Tema *Automático* segue claro/escuro do SO e `prefers-reduced-motion` desliga as animações pesadas. |
@@ -55,6 +55,34 @@ Pedra Zonai, brilho ciano das construções e **ouro real de Hyrule**. Raios de 
 
 #### 🌠 Intergaláctico
 O tema original: roxo suave, estrelas ao fundo e brilho nos cards.
+
+</td>
+<td>
+
+#### 🌙 Luar Violeta
+Noite em cima, papel claro embaixo e um grande crescente branco entre os dois. Estrelas de quatro pontas e fecho dourado nos cards.
+
+</td>
+</tr>
+<tr>
+<td>
+
+#### ☁️ Céu Pintado
+Céu em aquarela pintado em canvas, com nuvens que derivam devagar e cards de formato orgânico.
+
+</td>
+<td>
+
+#### 📼 Retrô Tátil
+Papel, corte diagonal preto e verde-limão, busca em plástico moldado e cards como fitas VHS que afundam no clique.
+
+</td>
+</tr>
+<tr>
+<td>
+
+#### 🖌️ Cósmico em Tinta
+Preto com grão, sol em linhas de fluxo girando na borda e pincelada laranja sobre a busca.
 
 </td>
 <td></td>

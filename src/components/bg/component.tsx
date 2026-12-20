@@ -7,6 +7,7 @@ import { loadSlim } from '@tsparticles/slim'
 import { useEffect, useMemo, useState } from 'react'
 import { useTheme } from '../theme/ThemeProvider'
 import MatrixRain from './MatrixRain'
+import PaintedSky from './PaintedSky'
 
 interface LiProps {
   className?: string
@@ -74,6 +75,7 @@ export default function Bg({ className }: LiProps) {
   return (
     <div className={`fixed top-0 left-0 -z-100 h-dvh w-dvw ${className ?? ''}`}>
       {fx === 'matrix' && <MatrixRain />}
+      {fx === 'ceu' && <PaintedSky />}
       {init && options && <Particles key={fx} id="tsparticles" options={options} className="h-full w-full" />}
     </div>
   )

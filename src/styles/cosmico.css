@@ -1,0 +1,93 @@
+/*
+ * Cósmico em Tinta (Pincelada, estilo B): preto de papel com grão, sol em linhas de fluxo
+ * cortado pela borda direita (public/img/themes/cosmico-sol.svg) e interface chapada.
+ */
+[data-theme='cosmico'] {
+  color-scheme: dark;
+  --bg: #08080b;
+  --page-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .81 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 55% 40% at 8% 4%, rgb(139 92 246 / 0.1), transparent),
+    radial-gradient(ellipse 45% 40% at 18% 100%, rgb(58 168 255 / 0.07), transparent), #08080b;
+  --surface: #111116;
+  --field: #18181f;
+  --modal: #0c0c10;
+  --fg: #f2ede4;
+  --muted: #a8a196;
+  --accent: #ff6a2b;
+  --on-accent: #140600;
+  --theme-font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --card-bg: #111116;
+  --card-radius: 22px;
+  --card-border: 1px solid #34343e;
+  --card-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.9);
+  --card-shadow-hover: 0 20px 34px -16px rgb(0 0 0 / 0.95);
+  --card-hover: translateY(-3px);
+
+  --search-radius: 12px;
+  --search-border: #34343e;
+  --search-shadow: none;
+  --search-shadow-hover: 0 0 0 1px #ff6a2b;
+  --search-shadow-focus: 0 0 0 2px #ff6a2b;
+  --menu-radius: 12px;
+  --menu-shadow: 0 16px 36px rgb(0 0 0 / 0.65);
+
+  --modal-border: 1px solid #23232b;
+  --modal-radius: 22px;
+  --modal-shadow: 0 30px 60px rgb(0 0 0 / 0.7);
+}
+
+[data-theme='cosmico'] .sd-card:hover {
+  border-color: #ff6a2b;
+}
+[data-theme='cosmico'] .sd-modal h2,
+[data-theme='cosmico'] .sd-modal h3 {
+  color: #f3e6cf;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+/* pincelada laranja sobre a borda superior da busca */
+[data-theme='cosmico'] .sd-search::after {
+  inset: auto;
+  top: -8px;
+  left: 24px;
+  width: 84px;
+  height: 14px;
+  box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 14' fill='%23ff6a2b'%3E%3Cpath d='M2 9C13 3 27 6 40 4S66 1 82 4L76 6L83 7C68 8 57 11 43 10S17 13 5 11L10 10Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+/* o sol gira bem devagar, só com transform */
+[data-theme='cosmico'] body::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  right: -42vmax;
+  width: 76vmax;
+  height: 76vmax;
+  margin-top: -38vmax;
+  z-index: -50;
+  pointer-events: none;
+  background: url('/img/themes/cosmico-sol.svg') center / contain no-repeat;
+  animation: cm-spin 240s linear infinite;
+}
+
+@keyframes cm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 640px) {
+  [data-theme='cosmico'] body::before {
+    top: auto;
+    bottom: -38vmax;
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='cosmico'] body::before {
+    animation: none;
+  }
+}

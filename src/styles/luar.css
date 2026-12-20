@@ -1,0 +1,105 @@
+/*
+ * Luar Violeta (Pincelada, estilo D): a noite emoldura em cima, o papel claro domina embaixo,
+ * e um crescente branco separa os dois. Arte em public/img/themes/luar-arco.svg.
+ */
+[data-theme='luar'] {
+  color-scheme: light;
+  --bg: #fbf9fd;
+  --page-bg: url('/img/themes/luar-arco.svg') center / 100% 100%, #fbf9fd;
+  --surface: #ffffff;
+  --field: #f1ecf8;
+  --modal: #fbf9fd;
+  --fg: #211a3a;
+  --muted: #5d5675;
+  --accent: #6a45a0;
+  --on-accent: #ffffff;
+  --theme-font: var(--font-nunito), 'Nunito Sans', system-ui, sans-serif;
+  --spot: rgb(183 154 217 / 0.35);
+
+  --card-bg: #ffffff;
+  --card-radius: 24px;
+  --card-border: 5px solid #ffffff;
+  --card-shadow: 0 0 0 1px #d9cfe8, 0 18px 40px -24px rgb(61 36 102 / 0.6);
+  --card-shadow-hover: 0 0 0 1px #b79ad9, 0 24px 44px -22px rgb(61 36 102 / 0.7);
+  --card-hover: translateY(-5px);
+
+  --search-radius: 999px;
+  --search-border: #d9cfe8;
+  --search-shadow: 0 18px 40px -20px rgb(16 14 38 / 0.7);
+  --search-shadow-hover: 0 18px 40px -18px rgb(16 14 38 / 0.8);
+  --search-shadow-focus: 0 0 0 2px #6a45a0, 0 0 0 6px rgb(183 154 217 / 0.45);
+  --menu-radius: 24px;
+  --menu-shadow: 0 0 0 1px #d9cfe8, 0 18px 40px -20px rgb(61 36 102 / 0.55);
+
+  --modal-border: 1px solid #d9cfe8;
+  --modal-radius: 24px;
+  --modal-shadow: 0 30px 60px -28px rgb(61 36 102 / 0.7);
+}
+
+[data-theme='luar'] .sd-modal h2,
+[data-theme='luar'] .sd-modal h3 {
+  font-family: var(--font-marcellus), 'Marcellus', Georgia, serif;
+  font-weight: 400;
+}
+
+/* fecho dourado no alto de cada card */
+[data-theme='luar'] .sd-card::after {
+  inset: 0 auto auto 50%;
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  rotate: 45deg;
+  box-shadow: none;
+  background: #c7a252;
+  border: 2px solid #ffffff;
+}
+
+/* estrelas de quatro pontas cintilando na noite */
+[data-theme='luar'] body::before,
+[data-theme='luar'] body::after {
+  content: '';
+  position: fixed;
+  z-index: -50;
+  pointer-events: none;
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  background: currentColor;
+  clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+  animation: ln-twinkle 4.2s ease-in-out infinite;
+}
+[data-theme='luar'] body::before {
+  top: 14vh;
+  left: 9vw;
+}
+[data-theme='luar'] body::after {
+  top: 6vh;
+  right: 22vw;
+  width: 14px;
+  height: 14px;
+  animation-delay: -2.1s;
+}
+
+[data-theme='luar'] .sd-card {
+  animation: ln-rise 600ms ease-out backwards;
+}
+
+@keyframes ln-twinkle {
+  50% {
+    opacity: 0.3;
+    scale: 0.65;
+  }
+}
+@keyframes ln-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='luar'] body::before,
+  [data-theme='luar'] body::after,
+  [data-theme='luar'] .sd-card {
+    animation: none;
+  }
+}

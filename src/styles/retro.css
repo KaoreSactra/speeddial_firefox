@@ -1,0 +1,111 @@
+/*
+ * Retrô Tátil (Pincelada, estilo A): papel, preto em corte diagonal, verde-limão,
+ * barra de busca em plástico moldado e cards como fitas VHS.
+ */
+[data-theme='retro'] {
+  color-scheme: light;
+  --bg: #e9e6df;
+  --page-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),
+    linear-gradient(112deg, transparent 0 74%, #d9f90b 74% 75.2%, #171716 75.2%), #e9e6df;
+  --surface: #e9e6df;
+  --field: #d6d2c8;
+  --modal: #e9e6df;
+  --fg: #171716;
+  --muted: #55534e;
+  --accent: #d9f90b;
+  --on-accent: #171716;
+  --theme-font: var(--font-space-mono), 'Space Mono', ui-monospace, monospace;
+
+  --card-bg: #171716;
+  --card-radius: 22px 6px;
+  --card-border: 3px solid #171716;
+  --card-shadow: 6px 6px 0 #ff6b1f;
+  --card-shadow-hover: 9px 11px 0 #ff6b1f;
+  --card-shadow-active: 1px 1px 0 #ff6b1f;
+  --card-hover: translate(-3px, -5px);
+  --card-active: translate(5px, 5px);
+  --tape: #d9f90b;
+
+  --search-radius: 16px;
+  --search-bw: 3px;
+  --search-border: #171716;
+  --search-shadow: inset 0 3px 1px #fff, inset 0 -5px 6px rgb(0 0 0 / 0.18), 6px 6px 0 #171716;
+  --search-shadow-hover: inset 0 3px 1px #fff, inset 0 -5px 6px rgb(0 0 0 / 0.18), 8px 8px 0 #171716;
+  --search-shadow-focus: inset 0 3px 1px #fff, inset 0 -5px 6px rgb(0 0 0 / 0.18), 6px 6px 0 #ff6b1f;
+  --menu-radius: 6px 22px;
+  --menu-shadow: 7px 7px 0 #171716;
+
+  --modal-border: 3px solid #171716;
+  --modal-radius: 26px 6px;
+  --modal-shadow: 10px 10px 0 #ff6b1f;
+}
+
+[data-theme='retro'] .sd-search {
+  background: linear-gradient(#efece4, #cbc7bc);
+}
+[data-theme='retro'] .sd-menu {
+  border: 3px solid #171716;
+}
+[data-theme='retro'] .sd-modal h2,
+[data-theme='retro'] .sd-modal h3 {
+  font-family: var(--font-archivo), 'Archivo', 'Arial Narrow', sans-serif;
+  font-stretch: 68%;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* fita VHS: corpo preto, etiqueta colorida em cima e dois rolos embaixo */
+[data-theme='retro'] .sd-card {
+  padding: 8px 6px 18px;
+  rotate: -1.2deg;
+  transition:
+    transform 180ms cubic-bezier(0.32, 0.72, 0, 1),
+    rotate 180ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+[data-theme='retro'] .sd-card:nth-child(even) {
+  rotate: 1deg;
+}
+[data-theme='retro'] .sd-card:hover {
+  rotate: 0deg;
+}
+[data-theme='retro'] .sd-card:nth-child(4n + 2) {
+  --tape: #ff6b1f;
+}
+[data-theme='retro'] .sd-card:nth-child(4n + 3) {
+  --tape: #a855c8;
+}
+[data-theme='retro'] .sd-card:nth-child(4n) {
+  --tape: #8fc0d4;
+}
+[data-theme='retro'] .sd-card::after {
+  box-shadow: inset 0 5px 0 var(--tape);
+  background:
+    radial-gradient(circle, #171716 0 2px, #e9e6df 2.5px 5px, transparent 5.5px) 22% 100% / 18px 18px no-repeat,
+    radial-gradient(circle, #171716 0 2px, #e9e6df 2.5px 5px, transparent 5.5px) 78% 100% / 18px 18px no-repeat;
+}
+
+/* faixas de isolamento cruzadas no rodapé */
+[data-theme='retro'] body::before,
+[data-theme='retro'] body::after {
+  content: '';
+  position: fixed;
+  left: -5vw;
+  width: 110vw;
+  height: 26px;
+  z-index: -40;
+  pointer-events: none;
+  border-block: 3px solid #171716;
+}
+[data-theme='retro'] body::before {
+  bottom: 3vh;
+  rotate: 2.5deg;
+  background: repeating-linear-gradient(-55deg, #f8ca43 0 18px, #171716 18px 36px);
+}
+[data-theme='retro'] body::after {
+  bottom: 4vh;
+  rotate: -2deg;
+  background: repeating-linear-gradient(90deg, #d9f90b 0 90px, #171716 90px 102px, #d9f90b 102px 120px);
+}

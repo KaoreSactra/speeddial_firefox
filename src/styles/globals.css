@@ -2,6 +2,10 @@
 @import './fonts.css';
 @import './themes.css';
 @import './totk.css';
+@import './luar.css';
+@import './ceu.css';
+@import './retro.css';
+@import './cosmico.css';
 
 /* Os componentes usam só estes tokens; cada tema abaixo define os valores. */
 @theme inline {
