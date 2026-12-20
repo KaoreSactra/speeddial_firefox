@@ -9,7 +9,7 @@ import presets from '@/json/presets.json'
 export type CardArt =
   | { type: 'image'; src: string } // caminho em /public, URL externa ou data URL
   | { type: 'solid'; color: string; color2?: string } // cor ou gradiente
-  | { type: 'pokemon'; id: number; species: string; types: number[]; text: string } // cenário animado
+  | { type: 'pokemon'; id: number; species: string; types: number[] } // cenário animado
 
 export const CONTAINER_COLORS = ['blue', 'turquoise', 'green', 'yellow', 'orange', 'red', 'pink', 'purple', 'toolbar'] as const
 export const CONTAINER_ICONS = ['fingerprint', 'briefcase', 'dollar', 'cart', 'circle', 'gift', 'vacation', 'food', 'fruit', 'pet', 'tree', 'chill', 'fence'] as const
@@ -128,7 +128,7 @@ function isCard(value: unknown): value is CardData {
   if (c.container !== undefined && !isContainer(c.container)) return false
   if (c.art.type === 'image') return typeof c.art.src === 'string' && isSafeImageSrc(c.art.src)
   if (c.art.type === 'solid') return typeof c.art.color === 'string'
-  if (c.art.type === 'pokemon') return Number.isInteger(c.art.id) && typeof c.art.species === 'string' && Array.isArray(c.art.types) && typeof c.art.text === 'string'
+  if (c.art.type === 'pokemon') return Number.isInteger(c.art.id) && typeof c.art.species === 'string' && Array.isArray(c.art.types)
   return false
 }
 

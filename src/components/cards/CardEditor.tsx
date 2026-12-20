@@ -14,7 +14,7 @@ import {
   normalizeUrl,
   PRESET_FOLDERS,
 } from '@/lib/cards'
-import { findPokemon, listPokemon } from '@/lib/pokemon'
+import { findPokemon, listPokemon, pokemonLabel } from '@/lib/pokemon'
 import { Boxes, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import CardArt from './CardArt'
@@ -53,7 +53,6 @@ export default function CardEditor({ card, onSave, onCancel }: { card?: CardData
 
   const saved = card?.art.type === 'pokemon' ? card.art : undefined
   const [query, setQuery] = useState(saved?.species ?? '')
-  const [text, setText] = useState(saved?.text ?? '')
   const [pokemon, setPokemon] = useState(saved ? { id: saved.id, species: saved.species, types: saved.types } : undefined)
   const [names, setNames] = useState<string[]>([])
   const [pokeStatus, setPokeStatus] = useState('')
@@ -87,7 +86,7 @@ export default function CardEditor({ card, onSave, onCancel }: { card?: CardData
     mode === 'color'
       ? { type: 'solid', color, color2: color2 || undefined }
       : mode === 'pokemon' && pokemon
-        ? { type: 'pokemon', ...pokemon, text: text.trim() }
+        ? { type: 'pokemon', ...pokemon }
         : { type: 'image', src }
 
   async function handleFile(file?: File) {
@@ -158,13 +157,14 @@ export default function CardEditor({ card, onSave, onCancel }: { card?: CardData
 
         {mode === 'pokemon' && (
           <div className="space-y-2">
-            <input className={inputCls} placeholder="Pokémon: nome ou número" value={query} onChange={(e) => setQuery(e.target.value)} list="pokemon-names" autoComplete="off" />
+            <input className={inputCls} placeholder="Pokémon: nome, número ou forma (mega, gmax, alola...)" value={query} onChange={(e) => setQuery(e.target.value)} list="pokemon-names" autoComplete="off" />
             <datalist id="pokemon-names">
               {names.map((n) => (
-                <option key={n} value={n} />
+                <option key={n} value={n}>
+                  {pokemonLabel(n)}
+                </option>
               ))}
             </datalist>
-            <input className={inputCls} placeholder="Texto do card (vazio usa o nome)" value={text} onChange={(e) => setText(e.target.value)} maxLength={24} />
             {pokeStatus && <p className="text-sm text-fg/60">{pokeStatus}</p>}
           </div>
         )}

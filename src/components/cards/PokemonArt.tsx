@@ -1,7 +1,7 @@
 'use client'
 import type { CardArt } from '@/lib/cards'
 import { createParticles } from '@/lib/poke-particles'
-import { spriteUrl, TYPE_COLORS } from '@/lib/pokemon'
+import { artworkUrl, pokemonLabel, spriteUrl, TYPE_COLORS } from '@/lib/pokemon'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 
 // Um pixel da partícula = 2 da tela, como no Poke Chest.
@@ -35,7 +35,7 @@ function fitText(element: HTMLElement) {
 export default function PokemonArt({ art, name }: { art: Extract<CardArt, { type: 'pokemon' }>; name: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [first = 0, second] = art.types
-  const text = art.text || name
+  const species = pokemonLabel(art.species)
   const label = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -44,7 +44,7 @@ export default function PokemonArt({ art, name }: { art: Extract<CardArt, { type
     fitText(element)
     // a largura muda quando a fonte termina de carregar
     document.fonts.ready.then(() => fitText(element))
-  }, [text])
+  }, [name])
 
   useEffect(() => {
     const element = canvas.current
@@ -70,17 +70,24 @@ export default function PokemonArt({ art, name }: { art: Extract<CardArt, { type
 
   return (
     <div className="pk pointer-events-none h-full w-full rounded-[inherit] select-none" style={colors}>
-      <span className="pk-mark" style={{ fontSize: `${Math.min(17, 145 / art.species.length)}cqw` }} aria-hidden>
-        {art.species}
+      <span className="pk-mark" style={{ fontSize: `${Math.min(17, 145 / species.length)}cqw` }} aria-hidden>
+        {species}
       </span>
       <i className="pk-hill pk-a" />
       <i className="pk-hill pk-b" />
       <i className="pk-ring" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="pk-sprite" src={spriteUrl(art.id)} alt="" draggable={false} referrerPolicy="no-referrer" />
+      <img className="pk-sprite" src={spriteUrl(art.id)} alt="" draggable={false} referrerPolicy="no-referrer"
+        onError={(e) => {
+          const image = e.currentTarget
+          if (image.src === artworkUrl(art.id)) return
+          image.style.imageRendering = 'auto'
+          image.src = artworkUrl(art.id)
+        }}
+      />
       <canvas ref={canvas} aria-hidden />
       <strong ref={label} className="pk-text">
-        {text}
+        {name}
       </strong>
     </div>
   )
