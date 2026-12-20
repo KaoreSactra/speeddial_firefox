@@ -517,3 +517,114 @@ body {
     animation: none;
   }
 }
+
+/* ---------- card no modo Pokémon (visual do Poke Chest) ---------- */
+.pk {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--t2) 30%, #0d1020), color-mix(in oklab, var(--t1) 55%, #1b2030));
+}
+.pk > * {
+  position: absolute;
+}
+.pk-mark {
+  top: 8%;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  text-transform: capitalize;
+  font-size: 17cqw;
+  font-weight: 800;
+  color: #ffffff17;
+}
+.pk-hill {
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+.pk-a {
+  height: 40%;
+  background: color-mix(in oklab, var(--t1) 38%, #11131c);
+  transform: translateX(-12%);
+}
+.pk-b {
+  height: 30%;
+  background: color-mix(in oklab, var(--t1) 24%, #10111a);
+  transform: translateX(14%);
+}
+.pk-ring {
+  left: 25%;
+  bottom: 22%;
+  width: 50%;
+  height: 18%;
+  border: 2px dashed #ffffff55;
+  border-radius: 50%;
+  animation: pk-pulse 3s ease-in-out infinite;
+}
+.pk-sprite {
+  left: 0;
+  bottom: 10%;
+  width: 100%;
+  height: 96%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transform-origin: 50% 80%;
+  filter: drop-shadow(0 6px 4px #0008);
+  animation: pk-breathe 2.6s ease-in-out infinite;
+}
+.sd-card:hover .pk-sprite {
+  animation: pk-jump 0.6s ease-out;
+}
+.pk canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.pk-text {
+  left: 6%;
+  right: 6%;
+  bottom: 9%;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fff;
+  -webkit-text-stroke: 4px #10121f;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 #10121f) drop-shadow(0 0 8px var(--t1));
+}
+@keyframes pk-breathe {
+  50% {
+    transform: scale(1.03, 0.96) translateY(2px);
+  }
+}
+@keyframes pk-jump {
+  25% {
+    transform: scale(1.12, 0.84);
+  }
+  55% {
+    transform: translateY(-16%) scale(0.94, 1.08);
+  }
+  80% {
+    transform: scale(1.08, 0.9);
+  }
+}
+@keyframes pk-pulse {
+  50% {
+    transform: scale(1.08);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-ring,
+  .sd-card .pk-sprite {
+    animation: none;
+  }
+}

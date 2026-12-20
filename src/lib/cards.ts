@@ -9,6 +9,7 @@ import presets from '@/json/presets.json'
 export type CardArt =
   | { type: 'image'; src: string } // caminho em /public, URL externa ou data URL
   | { type: 'solid'; color: string; color2?: string } // cor ou gradiente
+  | { type: 'pokemon'; id: number; species: string; types: number[]; text: string } // cenário animado
 
 export const CONTAINER_COLORS = ['blue', 'turquoise', 'green', 'yellow', 'orange', 'red', 'pink', 'purple', 'toolbar'] as const
 export const CONTAINER_ICONS = ['fingerprint', 'briefcase', 'dollar', 'cart', 'circle', 'gift', 'vacation', 'food', 'fruit', 'pet', 'tree', 'chill', 'fence'] as const
@@ -127,11 +128,17 @@ function isCard(value: unknown): value is CardData {
   if (c.container !== undefined && !isContainer(c.container)) return false
   if (c.art.type === 'image') return typeof c.art.src === 'string' && isSafeImageSrc(c.art.src)
   if (c.art.type === 'solid') return typeof c.art.color === 'string'
+  if (c.art.type === 'pokemon') return Number.isInteger(c.art.id) && typeof c.art.species === 'string' && Array.isArray(c.art.types) && typeof c.art.text === 'string'
   return false
 }
 
 /** Cards salvos antes das pastas apontavam para /img/containers/X.png (agora em /gatos/). */
 function migrate(card: CardData): CardData {
+  // as coleções de imagens Pokémon foram removidas: esses cards voltam à cor padrão
+  if (card.art.type === 'image' && /^\/img\/containers\/pokemon(-pixel)?\//.test(card.art.src)) {
+    const fallback = defaults.find((c) => c.name === card.name)
+    return { ...card, art: { type: 'solid', color: fallback?.color ?? '#786c9f', color2: fallback?.color2 ?? '#1d1d32' } }
+  }
   if (card.art.type === 'image' && /^\/img\/containers\/[^/]+\.png$/.test(card.art.src)) {
     return { ...card, art: { type: 'image', src: card.art.src.replace('/img/containers/', '/img/containers/gatos/') } }
   }

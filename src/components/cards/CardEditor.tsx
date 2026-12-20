@@ -14,17 +14,19 @@ import {
   normalizeUrl,
   PRESET_FOLDERS,
 } from '@/lib/cards'
+import { findPokemon, listPokemon } from '@/lib/pokemon'
 import { Boxes, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import CardArt from './CardArt'
 
-type Mode = 'preset' | 'upload' | 'link' | 'color'
+type Mode = 'pokemon' | 'preset' | 'upload' | 'link' | 'color'
 
 const inputCls = 'block w-full min-w-0 rounded-md bg-field px-3 py-2 text-fg placeholder:text-fg/40 focus:outline-2 focus:outline-secondary'
 
 function initialMode(art?: CardArtData): Mode {
   if (!art) return 'preset'
   if (art.type === 'solid') return 'color'
+  if (art.type === 'pokemon') return 'pokemon'
   if (art.src.startsWith('/img/')) return 'preset'
   if (art.src.startsWith('data:')) return 'upload'
   return 'link'
@@ -49,7 +51,44 @@ export default function CardEditor({ card, onSave, onCancel }: { card?: CardData
   const [folderId, setFolderId] = useState(() => (PRESET_FOLDERS.find((f) => f.images.some((i) => i.src === src)) ?? PRESET_FOLDERS[0])?.id)
   const folder = PRESET_FOLDERS.find((f) => f.id === folderId) ?? PRESET_FOLDERS[0]
 
-  const art: CardArtData = mode === 'color' ? { type: 'solid', color, color2: color2 || undefined } : { type: 'image', src }
+  const saved = card?.art.type === 'pokemon' ? card.art : undefined
+  const [query, setQuery] = useState(saved?.species ?? '')
+  const [text, setText] = useState(saved?.text ?? '')
+  const [pokemon, setPokemon] = useState(saved ? { id: saved.id, species: saved.species, types: saved.types } : undefined)
+  const [names, setNames] = useState<string[]>([])
+  const [pokeStatus, setPokeStatus] = useState('')
+
+  useEffect(() => {
+    if (mode === 'pokemon' && !names.length) listPokemon().then(setNames, () => setPokeStatus('Não foi possível falar com a PokeAPI.'))
+  }, [mode, names.length])
+
+  // busca depois que a digitação para; a anterior é cancelada
+  useEffect(() => {
+    const value = query.trim().toLowerCase()
+    if (mode !== 'pokemon' || !value) return
+    const abort = new AbortController()
+    const timer = setTimeout(() => {
+      setPokeStatus('Procurando...')
+      findPokemon(value, abort.signal).then(
+        (found) => {
+          setPokemon(found)
+          setPokeStatus('')
+        },
+        () => !abort.signal.aborted && setPokeStatus('Pokémon não encontrado.'),
+      )
+    }, 400)
+    return () => {
+      clearTimeout(timer)
+      abort.abort()
+    }
+  }, [mode, query])
+
+  const art: CardArtData =
+    mode === 'color'
+      ? { type: 'solid', color, color2: color2 || undefined }
+      : mode === 'pokemon' && pokemon
+        ? { type: 'pokemon', ...pokemon, text: text.trim() }
+        : { type: 'image', src }
 
   async function handleFile(file?: File) {
     if (!file) return
@@ -66,6 +105,7 @@ export default function CardEditor({ card, onSave, onCancel }: { card?: CardData
     const normalized = normalizeUrl(url)
     if (!normalized) return setError('Link inválido. Exemplo: youtube.com')
     if (!name.trim()) return setError('Dê um nome ao card.')
+    if (mode === 'pokemon' && !pokemon) return setError('Escolha um Pokémon.')
     if (art.type === 'image' && !isSafeImageSrc(src)) return setError('Imagem inválida.')
     let container: CardContainer | undefined
     if (useContainer) {
@@ -83,6 +123,7 @@ export default function CardEditor({ card, onSave, onCancel }: { card?: CardData
   }
 
   const modes: [Mode, string][] = [
+    ['pokemon', 'Pokémon'],
     ['preset', 'Existentes'],
     ['upload', 'Enviar'],
     ['link', 'Link'],
@@ -102,7 +143,7 @@ export default function CardEditor({ card, onSave, onCancel }: { card?: CardData
         <input className={inputCls} placeholder="Nome" value={name} onChange={(e) => setName(e.target.value)} autoFocus maxLength={40} />
         <input className={inputCls} placeholder="Link (ex.: youtube.com)" value={url} onChange={(e) => setUrl(e.target.value)} inputMode="url" />
 
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-5 gap-2">
           {modes.map(([m, label]) => (
             <button
               key={m}
@@ -115,6 +156,18 @@ export default function CardEditor({ card, onSave, onCancel }: { card?: CardData
           ))}
         </div>
 
+        {mode === 'pokemon' && (
+          <div className="space-y-2">
+            <input className={inputCls} placeholder="Pokémon: nome ou número" value={query} onChange={(e) => setQuery(e.target.value)} list="pokemon-names" autoComplete="off" />
+            <datalist id="pokemon-names">
+              {names.map((n) => (
+                <option key={n} value={n} />
+              ))}
+            </datalist>
+            <input className={inputCls} placeholder="Texto do card (vazio usa o nome)" value={text} onChange={(e) => setText(e.target.value)} maxLength={24} />
+            {pokeStatus && <p className="text-sm text-fg/60">{pokeStatus}</p>}
+          </div>
+        )}
         {mode === 'preset' && (
           <div className="space-y-2">
             {PRESET_FOLDERS.length > 1 && (
@@ -221,7 +274,7 @@ export default function CardEditor({ card, onSave, onCancel }: { card?: CardData
           )}
         </fieldset>
 
-        <div className="mx-auto aspect-3/2 w-36 rounded-lg bg-secondary">
+        <div className="sd-card relative mx-auto aspect-3/2 w-56">
           <CardArt art={art} name={name || 'Prévia'} />
         </div>
 
