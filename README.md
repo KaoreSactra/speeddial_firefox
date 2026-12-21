@@ -46,7 +46,7 @@ Amarelo-néon, ciano e magenta sobre preto. Cantos **cortados em diagonal**, mol
 <td width="50%">
 
 #### 🗡️ Zelda: Tears of the Kingdom
-Pedra Zonai, brilho ciano das construções e **ouro real de Hyrule**. Raios de luz das ilhas do céu girando ao fundo, molduras duplas com losangos nos cantos, cards que ressurgem como no *Recall* e **levitam como no Ultrahand** ao passar o mouse. Fonte Cinzel.
+Entardecer nas alturas: **ilhas flutuantes** com ruínas, árvores douradas e cascatas, mar de nuvens em movimento e um anel de luz Zonai. Cards como placas de pedra com filete de ouro, que acendem em ciano ao passar o mouse. Arte original em SVG (`public/img/totk/`). Fonte Cinzel.
 
 </td>
 </tr>

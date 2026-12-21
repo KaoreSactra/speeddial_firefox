@@ -31,7 +31,7 @@ export const THEMES: ThemeMeta[] = [
   // Kaore Theme
   t('intergalactic', 'Intergaláctico', 'kaore', 'stars', '#0f0f0f', '#1d1d32', '#786c9f'),
   t('cyber2077', 'Cyberpunk 2077', 'kaore', 'none', 'linear-gradient(100deg,#5a1486,#0a0414 50%,#8a1048)', '#100820', '#fcee0a'),
-  t('totk', 'Zelda: Tears of the Kingdom', 'kaore', 'zonai', 'linear-gradient(100deg,#0e5a60,#070d12 50%,#6a5418)', '#111c21', '#e6c66a'),
+  t('totk', 'Zelda: Tears of the Kingdom', 'kaore', 'zonai', 'linear-gradient(180deg,#06121f,#2f7078 55%,#f2cf86 85%,#234a4a)', '#10252a', '#e6c66a'),
   t('luar', 'Luar Violeta', 'kaore', 'none', 'linear-gradient(170deg,#100e26 0 35%,#fff 36% 40%,#b79ad9 41% 45%,#fbf9fd 46%)', '#ffffff', '#6a45a0'),
   t('ceu', 'Céu Pintado', 'kaore', 'ceu', 'linear-gradient(180deg,#8f96cf,#acaddc 45%,#ffdccd)', '#fff1de', '#dd5c78'),
   t('retro', 'Retrô Tátil', 'kaore', 'none', 'linear-gradient(112deg,#e9e6df 0 68%,#d9f90b 68% 74%,#171716 74%)', '#cbc7bc', '#d9f90b'),
